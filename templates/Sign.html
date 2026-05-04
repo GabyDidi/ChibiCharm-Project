@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='Sign.css') }}">
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='Pics/icon.png') }}">
+    <title>Sign Up || Chibi-Charm</title>
+</head>
+<body>
+    <div class="mainbody">
+        <div class="leftbox">
+            <!--So these first pics are gonna be the avatar changing-->
+            <div class="avatar-slider">
+                <img src="{{ url_for('static', filename='Pics/avatar1.jpg') }}" class="slide s1">
+                <img src="{{ url_for('static', filename='Pics/avatar2.jpg') }}" class="slide s2">
+                <img src="{{ url_for('static', filename='Pics/avatar3.jpg') }}" class="slide s3">
+                <img src="{{ url_for('static', filename='Pics/avatar4.jpg') }}" class="slide s4">
+                <img src="{{ url_for('static', filename='Pics/avatar5.jpg') }}" class="slide s5">
+                <img src="{{ url_for('static', filename='Pics/avatar6.jpg') }}" class="slide s6">
+                <img src="{{ url_for('static', filename='Pics/avatar7.jpg') }}" class="slide s7">
+                <img src="{{ url_for('static', filename='Pics/avatar8.jpg') }}" class="slide s8">
+                <img src="{{ url_for('static', filename='Pics/avatar9.jpg') }}" class="slide s9">
+                <img src="{{ url_for('static', filename='Pics/avatar10.jpg') }}" class="slide s10">
+                <img src="{{ url_for('static', filename='Pics/avatar11.jpg') }}" class="slide s11">
+                <img src="{{ url_for('static', filename='Pics/avatar12.jpg') }}" class="slide s12">
+            </div>
+
+            <!--So this is the text under the changing avatars-->
+            <div id="changing-text">
+                <p>Create your dream look ✨</p>
+                <p>Dress up your charm 💕</p>
+                <p>Meet cute friends 🎀</p>
+                <p>Be whoever you want 🌸</p>
+            </div>
+
+
+            <!-- floating  -->
+            <img src="{{ url_for('static', filename='Pics/bow.jpg') }}" class="float f1">
+            <img src="{{ url_for('static', filename='Pics/hearts.jpg') }}" class="float f2">
+            <img src="{{ url_for('static', filename='Pics/idea.jpg') }}" class="float f3">
+            <img src="{{ url_for('static', filename='Pics/berra.jpg') }}" class="float f4">
+            <img src="{{ url_for('static', filename='Pics/sparkles.jpg') }}" class="float f5">
+            <img src="{{ url_for('static', filename='Pics/tinyhearts.jpg') }}" class="float f6">
+            <img src="{{ url_for('static', filename='Pics/twospark.jpg') }}" class="float f7">
+            <img src="{{ url_for('static', filename='Pics/star.jpg') }}" class="float f8">
+            <img src="{{ url_for('static', filename='Pics/pinky.jpg') }}" class="float f9">
+            <img src="{{ url_for('static', filename='Pics/backie.jpg') }}" class="float f10">
+            <img src="{{ url_for('static', filename='Pics/arrow.jpg') }}" class="float f11">
+            <img src="{{ url_for('static', filename='Pics/oda.jpg') }}" class="float f12">
+            <img src="{{ url_for('static', filename='Pics/boww.jpg') }}" class="float f13">
+            <img src="{{ url_for('static', filename='Pics/whut.jpg') }}" class="float f14">
+            <img src="{{ url_for('static', filename='Pics/mouse.jpg') }}" class="float f15">
+            <img src="{{ url_for('static', filename='Pics/musik.jpg') }}" class="float f16">
+            <img src="{{ url_for('static', filename='Pics/stars2.jpg') }}" class="float f17">
+            
+
+        </div>
+        <div class = "rightbox">
+            <div class="signup-box">
+                <img src="{{ url_for('static', filename='Pics/wand.jpg') }}">
+                <h1 style="color: pink;">Create Your Own Charm!!</h1>
+
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                      {% for msg in messages %}
+                        <p style="color:#ff6f92; font-size:13px; margin-bottom:8px;">{{ msg }}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <form action="/sign" method="post">
+
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Username">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="E-mail">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password">
+                <label for="confirm">Confirm Password</label>
+                <input type="password" id="confirm" name="confirm" placeholder="Confirm Password">
+
+                <p><button type="submit">Sign Up</button></p>
+                </form>
+                <a href="{{ url_for('login') }}">Already have an account? Login!!</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

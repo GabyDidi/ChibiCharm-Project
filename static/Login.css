@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffffff 0%, #ffe6ea 100%);
+    overflow: hidden;
+}
+
+
+.mainbody {
+    height: 100vh;
+    display: flex;
+}
+
+
+.leftbox {
+     flex: 1;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+}
+
+    
+/* AVATAR */
+.avatar {
+    width: 400px;
+    height: 400px;
+    border-radius: 30%;
+    object-fit: cover;
+    border: 1px solid #ffb6c1;
+    box-shadow: 0 3px 8px rgba(174, 146, 161, 0.1);
+}
+
+.f1 { top: 5%; left: 10%; width: 35px; opacity: 0.4; }
+.f2 { top: 85%; left: 15%; width: 45px; opacity: 0.6; }
+.f3 { top: 15%; left: 80%; width: 40px; opacity: 0.5; }
+.f4 { top: 81%; left: 70%; width: 42px; opacity: 0.7; }
+.f5 { top: 25%; left: 90%; width: 38px; opacity: 0.45; }
+.f6 { top: 85%; left: 95%; width: 44px; opacity: 0.6; }
+.f7 { top: 40%; left: 5%; width: 40px; opacity: 0.5; }
+.f8 { top: 10%; left: 95%; width: 45px; opacity: 0.10; }
+
+.f1 { animation-duration: 1s; }
+.f2 { animation-duration: 7s; }
+.f3 { animation-duration: 12s; }
+.f4 { animation-duration: 4s; }
+.f5 { animation-duration: 15.5s; }
+.f6 { animation-duration: 7.5s; }
+.f7 { animation-duration: 6.5s; }
+.f8 { animation-duration: 10s; }
+
+
+.float {
+   position: absolute;
+    width: 85px;
+    opacity: 0.5;
+    border-radius: 12px;
+    filter: blur(0.3px);
+    mix-blend-mode: multiply;
+    animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes floaty {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+
+.rightbox {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.login-box {
+    background: #ffffff;
+    width: 350px;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(255, 182, 193, 0.4);
+    text-align: center;
+}
+
+
+.login-box img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffb6c1;
+    margin-bottom: 15px;
+}
+
+
+input {
+    width: 100%;
+    padding: 12px 15px 12px 40px; /* I used this for the input boxing  */
+    margin: 10px 0;
+    border: none;
+    border-radius: 12px;
+    background: #fff0f4;
+    outline: none;
+}
+
+/* For the labels or stuff on top the boxes in the loginbox */
+label {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    margin-top: 10px;
+    color: #555;
+}
+
+/* the login button itself */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #ff85a2;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #ff6f92;
+}
+
+/* decorate the forgot password */
+a {
+    font-size: 12px;
+    color: #ff6f92;
+    text-decoration: none;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Can't remember why this is here...*/
+.input-box {
+    position: relative;
+    width: 100%;
+}
+
+
+
+/* INPUT STYLE UPDATE */
+.input-box input {
+    width: 100%;
+    padding: 8px 10px 8px 26px;
+    border: none;
+    border-radius: 10px;
+    background: #fff0f4;
+    outline: none;
+    margin-top: 5px;
+}
+
+@media (max-width: 760px){
+    .mainbody{
+        flex-direction: column;
+    }
+
+
+}
+

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='Login.css') }}">
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='Pics/icon.png') }}">
+    <title>Login || Chibi-Charm</title>
+</head>
+<body>
+    <div class="mainbody">
+        <div class="leftbox">
+            <img src="{{ url_for('static', filename='Pics/avatar.jpg') }}" class="avatar" alt="avatar">
+
+            <!-- floating  -->
+            <img src="{{ url_for('static', filename='Pics/bow.jpg') }}" class="float f1">
+            <img src="{{ url_for('static', filename='Pics/hearts.jpg') }}" class="float f2">
+            <img src="{{ url_for('static', filename='Pics/idea.jpg') }}" class="float f3">
+            <img src="{{ url_for('static', filename='Pics/berra.jpg') }}" class="float f4">
+            <img src="{{ url_for('static', filename='Pics/sparkles.jpg') }}" class="float f5">
+            <img src="{{ url_for('static', filename='Pics/tinyhearts.jpg') }}" class="float f6">
+            <img src="{{ url_for('static', filename='Pics/twospark.jpg') }}" class="float f7">
+            <img src="{{ url_for('static', filename='Pics/star.jpg') }}" class="float f8">
+            
+
+        </div>
+        <div class = "rightbox">
+            <div class="login-box">
+                <img src="{{ url_for('static', filename='Pics/Camera.jpg') }}">
+                <h1 style="color: pink;">Login</h1>
+
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                      {% for msg in messages %}
+                        <p style="color:#ff6f92; font-size:13px; margin-bottom:8px;">{{ msg }}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form action="/login" method="post">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Username">
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password">
+                <a href="Forgot.html" >Forgot Password?</a>
+                <a href="{{ url_for('sign') }}">Don't have an account? Sign Up!!</a>
+                <p><button type="submit">Login</button></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

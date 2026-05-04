@@ -1,0 +1,243 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffffff 0%, #ffe6ea 100%);
+    overflow: hidden;
+}
+
+.mainbody {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ── LEFT BOX ───────────────────────────── */
+.leftbox {
+    flex: 1;
+    flex-direction: column;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ── AVATAR SLIDER ──────────────────────── */
+.avatar-slider {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    border-radius: 30%;
+    border: 1px solid #ffb6c1;
+    box-shadow: 0 3px 8px rgba(174, 146, 161, 0.1);
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30%;
+    opacity: 0;
+    animation: swap 36s infinite;
+}
+
+.s1  { animation-delay: 0s; }
+.s2  { animation-delay: 3s; }
+.s3  { animation-delay: 6s; }
+.s4  { animation-delay: 9s; }
+.s5  { animation-delay: 12s; }
+.s6  { animation-delay: 15s; }
+.s7  { animation-delay: 18s; }
+.s8  { animation-delay: 21s; }
+.s9  { animation-delay: 24s; }
+.s10 { animation-delay: 27s; }
+.s11 { animation-delay: 30s; }
+.s12 { animation-delay: 33s; }
+
+@keyframes swap {
+    0%   { opacity: 0; }
+    5%   { opacity: 1; }
+    25%  { opacity: 1; }
+    30%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* ── CHANGING TEXT ──────────────────────── */
+#changing-text {
+    margin-top: 16px;
+    text-align: center;
+    height: 30px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+#changing-text p {
+    position: absolute;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    color: #b36b7e;
+    opacity: 0;
+    animation: textswap 16s infinite;
+}
+
+#changing-text p:nth-child(1) { animation-delay: 0s; }
+#changing-text p:nth-child(2) { animation-delay: 4s; }
+#changing-text p:nth-child(3) { animation-delay: 8s; }
+#changing-text p:nth-child(4) { animation-delay: 12s; }
+
+@keyframes textswap {
+    0%   { opacity: 0; transform: translateY(6px); }
+    8%   { opacity: 1; transform: translateY(0px); }
+    22%  { opacity: 1; transform: translateY(0px); }
+    30%  { opacity: 0; transform: translateY(-6px); }
+    100% { opacity: 0; }
+}
+
+/* ── FLOATING BACKGROUND PICS ───────────── */
+/* ALL float properties in ONE place per class — no duplicate selectors */
+.float {
+    position: absolute;
+    border-radius: 12px;
+    filter: blur(0.3px);
+    mix-blend-mode: multiply;    
+    animation: floaty 6s ease-in-out infinite,
+               fadeFloat 8s ease-in-out infinite;
+}
+
+@keyframes floaty {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes fadeFloat {
+     0%   { opacity: 0; }
+    30%  { opacity: 0.6; }    /* high enough to see, blend mode handles the rest */
+    70%  { opacity: 0.6; }
+    100% { opacity: 0; }
+}
+
+/* Each floatie: position + size + BOTH animation delays in one block */
+.f1  { top:5%;  left:10%; width:45px; animation-delay:0s,   0s;   animation-duration:6s, 8s; }
+.f2  { top:85%; left:15%; width:50px; animation-delay:2s,   1s;   animation-duration:6s, 9s; }
+.f3  { top:15%; left:84%; width:40px; animation-delay:4s,   3s;   animation-duration:6s, 7s; }
+.f4  { top:81%; left:70%; width:45px; animation-delay:1s,   5s;   animation-duration:6s, 8s; }
+.f5  { top:25%; left:80%; width:40px; animation-delay:3s,   2s;   animation-duration:6s, 10s;}
+.f6  { top:85%; left:95%; width:42px; animation-delay:6s,   4s;   animation-duration:6s, 8s; }
+.f7  { top:40%; left:5%;  width:44px; animation-delay:5s,   6s;   animation-duration:6s, 9s; }
+.f8  { top:10%; left:95%; width:38px; animation-delay:7s,   1s;   animation-duration:6s, 7s; }
+.f9  { top:13%; left:13%; width:40px; animation-delay:2s,   7s;   animation-duration:6s, 11s;}
+.f10 { top:35%; left:78%; width:42px; animation-delay:8s,   3s;   animation-duration:6s, 8s; }
+.f11 { top:60%; left:88%; width:38px; animation-delay:9s,   5s;   animation-duration:6s, 9s; }
+.f12 { top:18%; left:5%;  width:40px; animation-delay:0.5s, 8s;   animation-duration:6s, 7s; }
+.f13 { top:25%; left:92%; width:35px; animation-delay:3.5s, 2.5s; animation-duration:6s, 8s; }
+.f14 { top:75%; left:5%;  width:45px; animation-delay:6.5s, 9s;   animation-duration:6s, 10s;}
+.f15 { top:82%; left:92%; width:40px; animation-delay:1.5s, 6.5s; animation-duration:6s, 8s; }
+.f16 { top:55%; left:95%; width:38px; animation-delay:4.5s, 0.5s; animation-duration:6s, 9s; }
+.f17 { top:8%;  left:50%; width:42px; animation-delay:7.5s, 4s;   animation-duration:6s, 7s; }
+
+/* ── RIGHT BOX ──────────────────────────── */
+.rightbox {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 30px;
+    overflow-y: auto;
+}
+
+/* ── SIGNUP BOX ─────────────────────────── */
+.signup-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 380px;
+    padding: 20px 35px;      /* reduced from 30px 40px */
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(255, 182, 193, 0.4);
+    text-align: center;
+}
+
+.signup-box img {
+    width: 65px;             /* slightly smaller icon */
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffb6c1;
+    margin-bottom: 8px;
+}
+
+.signup-box h1 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    color: pink;
+}
+
+.signup-box form {
+    width: 100%;
+}
+
+/* ── INPUTS ─────────────────────────────── */
+input {
+    width: 100%;
+    padding: 10px 15px;
+    margin: 6px 0;
+    border: none;
+    border-radius: 12px;
+    background: #fff0f4;
+    outline: none;
+    font-size: 13px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-size: 12px;
+    margin-top: 8px;
+    color: #555;
+}
+
+/* ── BUTTON ─────────────────────────────── */
+button {
+    width: 100%;
+    padding: 11px;
+    background: #ff85a2;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #ff6f92;
+}
+
+/* ── LINKS ──────────────────────────────── */
+a {
+    font-size: 12px;
+    color: #ff6f92;
+    text-decoration: none;
+    display: block;
+    margin-top: 8px;
+}
+
+/* ── RESPONSIVE ─────────────────────────── */
+@media (max-width: 760px) {
+    .mainbody {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+}

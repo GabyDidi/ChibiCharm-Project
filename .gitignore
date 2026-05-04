@@ -1,0 +1,5 @@
+GIT MUST IGNORE THESE FILES
+.env
+database.db
+venv/
+__pycache__/
